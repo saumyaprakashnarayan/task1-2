@@ -3,6 +3,13 @@ from PIL import Image
 import cv2
 import os
 
+import logging
+
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(levelname)s - %(message)s'
+)
+
 app = Flask(__name__)
 
 UPLOAD_FOLDER = 'static/uploads'
@@ -68,17 +75,15 @@ def index():
 
             
             compress_image(upload_path, compressed_path)
-
-            
             enhance_image(compressed_path, enhanced_path)
 
-          
-            original_size = os.path.getsize(upload_path) / 1024
-            
-            compressed_size = os.path.getsize(compressed_path) / 1024
-            
+            original_size = os.path.getsize(upload_path) / 1024           
+            compressed_size = os.path.getsize(compressed_path) / 1024 
             enhanced_size = os.path.getsize(enhanced_path) / 1024
             
+            logging.info(f"Original Size: {original_size:.2f} KB")
+            logging.info(f"Compressed Size: {compressed_size:.2f} KB")
+            logging.info(f"Enhanced Size: {enhanced_size:.2f} KB")
 
             return render_template(
                 'index.html',

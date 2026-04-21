@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Image Processing App</title>
+</head>
+<body>
+
+<h2>Upload Image</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <input type="file" name="image" required>
+    <button type="submit">Upload</button>
+</form>
+
+<hr>
+
+{% if original %}
+    <h3>Original Image</h3>
+    <img src="{{ original }}" width="300">
+    <p>Size: {{ original_size }} KB</p>
+
+    <h3>Compressed Image</h3>
+    <img src="{{ compressed }}" width="300">
+    <p>Size: {{ compressed_size }} KB</p>
+
+    <h3>Enhanced Image</h3>
+    <img src="{{ enhanced }}" width="300">
+    <p>Size: {{ enhanced_size }} KB</p>
+{% endif %}
+
+</body>
+</html>
